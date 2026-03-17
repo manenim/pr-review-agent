@@ -3,8 +3,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from app.schemas.review import ReviewFinding, ReviewResult, Severity, Category
-
+from app.schemas.review import Category, ReviewFinding, ReviewResult, Severity
 
 VALID_FINDING = {
     "file": "src/auth.py",
@@ -49,11 +48,13 @@ class TestReviewFinding:
 
 class TestReviewResult:
     def test_severity_counts(self):
-        result = ReviewResult(findings=[
-            ReviewFinding(**VALID_FINDING),
-            ReviewFinding(**VALID_FINDING_2),
-            ReviewFinding(**{**VALID_FINDING, "severity": "suggestion", "category": "style"}),
-        ])
+        result = ReviewResult(
+            findings=[
+                ReviewFinding(**VALID_FINDING),
+                ReviewFinding(**VALID_FINDING_2),
+                ReviewFinding(**{**VALID_FINDING, "severity": "suggestion", "category": "style"}),
+            ]
+        )
         assert result.critical_count == 1
         assert result.warning_count == 1
         assert result.suggestion_count == 1

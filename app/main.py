@@ -4,10 +4,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.core.config import get_settings
-from app.core.logging import setup_logging, get_logger
 from app.api.webhook import router as webhook_router
-from app.db.database import engine, Base
+from app.core.logging import get_logger, setup_logging
+from app.db.database import Base, engine
 from app.db.repository import get_review_stats, get_reviews_by_repo
 
 log = get_logger(__name__)
@@ -16,7 +15,6 @@ log = get_logger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     setup_logging()
-    settings = get_settings()
     log.info("Starting pr-review-bot")
 
     async with engine.begin() as conn:
@@ -64,4 +62,3 @@ async def reviews(repo: str, limit: int = 20):
         }
         for r in rows
     ]
-

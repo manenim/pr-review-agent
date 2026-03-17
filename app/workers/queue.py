@@ -24,7 +24,11 @@ async def enqueue_review_job(job_data: dict) -> None:
     r = await get_redis()
     settings = get_settings()
     await r.lpush(settings.queue_name, json.dumps(job_data))
-    log.info("Enqueued review job: %s #%s", job_data.get("repo_full_name"), job_data.get("pr_number"))
+    log.info(
+        "Enqueued review job: %s #%s",
+        job_data.get("repo_full_name"),
+        job_data.get("pr_number"),
+    )
 
 
 async def dequeue_review_job() -> dict | None:

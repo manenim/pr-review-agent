@@ -22,8 +22,12 @@ class FileDiff:
     def to_dict(self) -> dict:
         return {
             "file": self.file,
-            "added_lines": [{"number": l.number, "content": l.content} for l in self.added_lines],
-            "removed_lines": [{"number": l.number, "content": l.content} for l in self.removed_lines],
+            "added_lines": [
+                {"number": line.number, "content": line.content} for line in self.added_lines
+            ],
+            "removed_lines": [
+                {"number": line.number, "content": line.content} for line in self.removed_lines
+            ],
             "context": self.context,
             "line_mapping": self.line_mapping,
         }

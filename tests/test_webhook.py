@@ -2,9 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import json
-
-import pytest
 
 
 def compute_signature(payload: bytes, secret: str) -> str:

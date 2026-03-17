@@ -7,7 +7,7 @@ import httpx
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
-from app.schemas.review import ReviewFinding, ReviewResult
+from app.schemas.review import ReviewResult
 
 log = get_logger(__name__)
 
@@ -77,14 +77,16 @@ class GitHubClient:
                 "suggestion": "🔵",
             }.get(finding.severity.value, "⚪")
 
-            comments.append({
-                "path": finding.file,
-                "line": finding.line,
-                "body": (
-                    f"{severity_icon} **{finding.severity.value.upper()}** "
-                    f"({finding.category.value})\n\n{finding.comment}"
-                ),
-            })
+            comments.append(
+                {
+                    "path": finding.file,
+                    "line": finding.line,
+                    "body": (
+                        f"{severity_icon} **{finding.severity.value.upper()}** "
+                        f"({finding.category.value})\n\n{finding.comment}"
+                    ),
+                }
+            )
         return comments
 
 

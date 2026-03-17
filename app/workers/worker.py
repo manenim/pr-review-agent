@@ -4,14 +4,14 @@ import asyncio
 import signal
 
 from app.core.config import get_settings
-from app.core.logging import setup_logging, get_logger
+from app.core.logging import get_logger, setup_logging
 from app.db.repository import save_review
 from app.schemas.review import ReviewResult
 from app.schemas.webhook import PullRequestInfo
 from app.services.diff_parser import parse_diff
 from app.services.github_client import GitHubClient, should_skip_file
 from app.services.reviewer import Reviewer
-from app.workers.queue import dequeue_review_job, close_redis
+from app.workers.queue import close_redis, dequeue_review_job
 
 log = get_logger(__name__)
 
@@ -54,8 +54,7 @@ class ReviewWorker:
         file_diffs = parse_diff(raw_diff)
 
         filtered = [
-            d for d in file_diffs
-            if not should_skip_file(d.file, settings.ignored_file_patterns)
+            d for d in file_diffs if not should_skip_file(d.file, settings.ignored_file_patterns)
         ]
 
         if not filtered:

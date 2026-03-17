@@ -52,14 +52,21 @@ class Reviewer:
 
         for attempt in range(attempts):
             try:
-                response = await self._llm.ainvoke([
-                    SystemMessage(content=SYSTEM_PROMPT),
-                    HumanMessage(content=prompt),
-                ])
+                response = await self._llm.ainvoke(
+                    [
+                        SystemMessage(content=SYSTEM_PROMPT),
+                        HumanMessage(content=prompt),
+                    ]
+                )
                 return self._parse_response(response.content)
             except (ValidationError, json.JSONDecodeError, ValueError) as exc:
                 last_error = exc
-                log.warning("LLM response parse failed (attempt %d/%d): %s", attempt + 1, attempts, exc)
+                log.warning(
+                    "LLM response parse failed (attempt %d/%d): %s",
+                    attempt + 1,
+                    attempts,
+                    exc,
+                )
 
         log.error("All LLM attempts failed: %s", last_error)
         return []
@@ -80,8 +87,8 @@ class Reviewer:
     def _build_prompt(self, file_diffs: list[FileDiff]) -> str:
         sections = []
         for diff in file_diffs:
-            added = "\n".join(f"  +{l.content}" for l in diff.added_lines[:100])
-            removed = "\n".join(f"  -{l.content}" for l in diff.removed_lines[:100])
+            added = "\n".join(f"  +{line.content}" for line in diff.added_lines[:100])
+            removed = "\n".join(f"  -{line.content}" for line in diff.removed_lines[:100])
             sections.append(
                 f"### {diff.file}\n"
                 f"Added lines:\n{added}\n\n"

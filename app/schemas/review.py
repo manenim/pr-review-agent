@@ -1,17 +1,17 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     CRITICAL = "critical"
     WARNING = "warning"
     SUGGESTION = "suggestion"
 
 
-class Category(str, Enum):
+class Category(StrEnum):
     SECURITY = "security"
     BUG = "bug"
     PERFORMANCE = "performance"

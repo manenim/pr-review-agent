@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-import pytest
-
 from app.services.diff_parser import parse_diff
-
 
 SAMPLE_DIFF = """diff --git a/src/main.py b/src/main.py
 index 1234567..abcdef0 100644
@@ -12,7 +9,7 @@ index 1234567..abcdef0 100644
 @@ -1,5 +1,7 @@
  import os
 +import sys
- 
+
  def main():
 -    print("hello")
 +    print("hello world")
@@ -46,9 +43,9 @@ class TestDiffParser:
         assert f.file == "src/main.py"
         assert len(f.added_lines) == 3
         assert len(f.removed_lines) == 1
-        assert any("sys" in l.content for l in f.added_lines)
-        assert any("hello world" in l.content for l in f.added_lines)
-        assert any("hello" in l.content for l in f.removed_lines)
+        assert any("sys" in line.content for line in f.added_lines)
+        assert any("hello world" in line.content for line in f.added_lines)
+        assert any("hello" in line.content for line in f.removed_lines)
 
     def test_multi_file_diff(self):
         result = parse_diff(MULTI_FILE_DIFF)
@@ -60,7 +57,7 @@ class TestDiffParser:
         result = parse_diff(SAMPLE_DIFF)
         f = result[0]
 
-        added_numbers = [l.number for l in f.added_lines]
+        added_numbers = [line.number for line in f.added_lines]
         assert 2 in added_numbers
 
     def test_empty_diff(self):
