@@ -1,4 +1,4 @@
-# PR Review Bot
+# PR Review Agent
 
 An AI-powered pull request review agent that automatically analyzes code changes, identifies issues, and posts inline review comments on GitHub PRs using Google Gemini.
 
